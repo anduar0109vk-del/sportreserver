@@ -1,0 +1,557 @@
+/* ========== ADMIN.CSS ========== */
+:root {
+    --primary: #00ffff;
+    --secondary: #0a0f1e;
+    --secondary-light: #141e3a;
+    --white: #ffffff;
+    --sidebar-width: 260px;
+    --sidebar-collapsed: 70px;
+    --gradient-primary: linear-gradient(135deg, #00ffff, #0a7f75);
+    --glass: rgba(20, 30, 55, 0.55);
+    --glass-border: rgba(0, 255, 255, 0.3);
+    --shadow-glow: 0 0 20px rgba(0, 255, 255, 0.3);
+    --transition: all 0.3s ease;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #0a0f1e, #0f172a);
+    color: var(--white);
+    overflow-x: hidden;
+}
+
+#global-loader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--secondary);
+    z-index: 99999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.loader {
+    width: 80px;
+    height: 80px;
+    border: 4px solid var(--glass-border);
+    border-top: 4px solid var(--primary);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.admin-container {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Sidebar */
+.admin-sidebar {
+    width: var(--sidebar-width);
+    background: linear-gradient(180deg, var(--secondary), var(--secondary-light));
+    backdrop-filter: blur(10px);
+    border-right: 1px solid var(--glass-border);
+    position: fixed;
+    height: 100vh;
+    transition: var(--transition);
+    z-index: 100;
+}
+
+.admin-sidebar.collapsed {
+    width: var(--sidebar-collapsed);
+}
+
+.sidebar-header {
+    padding: 1.5rem;
+    text-align: center;
+    border-bottom: 1px solid var(--glass-border);
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.sidebar-header i {
+    color: var(--primary);
+}
+
+.sidebar-header span span {
+    color: var(--primary);
+}
+
+.sidebar-nav {
+    padding: 1.5rem 0;
+}
+
+.nav-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.8rem 1.5rem;
+    color: var(--white);
+    text-decoration: none;
+    transition: var(--transition);
+    border-left: 3px solid transparent;
+}
+
+.nav-item i {
+    width: 24px;
+    font-size: 1.2rem;
+}
+
+.nav-item:hover, .nav-item.active {
+    background: rgba(0, 255, 255, 0.1);
+    border-left-color: var(--primary);
+    color: var(--primary);
+}
+
+.sidebar-footer {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    padding: 1rem 0;
+    border-top: 1px solid var(--glass-border);
+}
+
+/* Main Content */
+.admin-main {
+    flex: 1;
+    margin-left: var(--sidebar-width);
+    transition: var(--transition);
+}
+
+.admin-main.expanded {
+    margin-left: var(--sidebar-collapsed);
+}
+
+.admin-header {
+    padding: 1rem 2rem;
+    background: rgba(10, 15, 30, 0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--glass-border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 99;
+}
+
+.menu-toggle {
+    background: transparent;
+    border: none;
+    color: var(--white);
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+.admin-user {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--primary);
+}
+
+.admin-content {
+    padding: 2rem;
+}
+
+.page-content {
+    display: none;
+    animation: fadeIn 0.3s ease;
+}
+
+.page-content.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Stats Grid */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.stat-card {
+    background: var(--glass);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    border: 1px solid var(--glass-border);
+    transition: var(--transition);
+}
+
+.stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-glow);
+}
+
+.stat-icon {
+    width: 60px;
+    height: 60px;
+    background: rgba(0, 255, 255, 0.1);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+    color: var(--primary);
+}
+
+.stat-info h3 {
+    font-size: 1.8rem;
+    margin-bottom: 0.25rem;
+}
+
+.stat-info p {
+    opacity: 0.7;
+    font-size: 0.9rem;
+}
+
+/* Charts */
+.charts-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.chart-card {
+    background: var(--glass);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 1.5rem;
+    border: 1px solid var(--glass-border);
+}
+
+.chart-card h4 {
+    margin-bottom: 1rem;
+    color: var(--primary);
+}
+
+/* Tables */
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.admin-table th {
+    background: rgba(0, 255, 255, 0.1);
+    padding: 1rem;
+    text-align: left;
+}
+
+.admin-table td {
+    padding: 0.8rem 1rem;
+    border-bottom: 1px solid var(--glass-border);
+}
+
+.admin-table tr:hover {
+    background: rgba(0, 255, 255, 0.05);
+}
+
+.status-badge {
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+}
+
+.status-confirmada { background: rgba(0, 255, 136, 0.2); color: #00ff88; }
+.status-pendiente { background: rgba(255, 170, 0, 0.2); color: #ffaa00; }
+.status-cancelada { background: rgba(255, 68, 68, 0.2); color: #ff4444; }
+
+.btn-action {
+    background: transparent;
+    border: none;
+    color: var(--primary);
+    cursor: pointer;
+    margin: 0 5px;
+}
+
+/* Canchas Grid */
+.canchas-admin-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+}
+
+.cancha-admin-card {
+    background: var(--glass);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid var(--glass-border);
+}
+
+.cancha-admin-card img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+}
+
+.cancha-admin-info {
+    padding: 1rem;
+}
+
+.cancha-admin-actions {
+    display: flex;
+    gap: 0.5rem;
+    padding: 1rem;
+    border-top: 1px solid var(--glass-border);
+}
+
+/* Page Header */
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.page-header h2 i {
+    color: var(--primary);
+    margin-right: 0.5rem;
+}
+
+.search-box {
+    position: relative;
+}
+
+.search-box input {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid var(--glass-border);
+    border-radius: 25px;
+    padding: 8px 35px 8px 15px;
+    color: var(--white);
+}
+
+.search-box i {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--primary);
+}
+
+/* Buttons */
+.btn-primary-glow {
+    background: var(--gradient-primary);
+    border: none;
+    padding: 10px 20px;
+    border-radius: 25px;
+    font-weight: 600;
+    color: var(--secondary);
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.btn-primary-glow:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-glow);
+}
+
+.btn-secondary-glow {
+    background: transparent;
+    border: 1px solid var(--glass-border);
+    padding: 10px 20px;
+    border-radius: 25px;
+    color: var(--white);
+    cursor: pointer;
+}
+
+.form-control-glow {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid var(--glass-border);
+    border-radius: 25px;
+    padding: 10px 15px;
+    color: var(--white);
+}
+
+/* Modal */
+.modal-content-glow {
+    background: var(--secondary);
+    border: 1px solid var(--primary);
+    border-radius: 20px;
+}
+
+.modal-header-glow {
+    padding: 1rem 1.5rem;
+    border-bottom: 1px solid var(--glass-border);
+}
+
+.modal-footer-glow {
+    padding: 1rem 1.5rem;
+    border-top: 1px solid var(--glass-border);
+    display: flex;
+    justify-content: flex-end;
+    gap: 1rem;
+}
+
+.btn-close-glow {
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    color: var(--white);
+}
+
+/* ========== CORRECCIONES PARA GRÁFICOS Y LAYOUT ========== */
+.chart-card {
+    position: relative;
+    height: 350px;
+    width: 100%;
+}
+
+.chart-card canvas {
+    width: 100% !important;
+    height: 280px !important;
+    max-height: 280px;
+}
+
+.recent-reservas {
+    background: var(--glass);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 1.5rem;
+    border: 1px solid var(--glass-border);
+    margin-top: 1.5rem;
+}
+
+.recent-reservas h4 {
+    margin-bottom: 1rem;
+    color: var(--primary);
+}
+
+/* Arreglo para tablas responsivas */
+.table-responsive {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* Arreglo para botones de acción */
+.btn-action {
+    background: transparent;
+    border: 1px solid var(--glass-border);
+    color: var(--primary);
+    cursor: pointer;
+    margin: 0 5px;
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-size: 1rem;
+    transition: var(--transition);
+}
+
+.btn-action:hover {
+    background: rgba(0, 255, 255, 0.2);
+    border-color: var(--primary);
+}
+
+/* Arreglo para el modal */
+.modal-body-glow {
+    padding: 1.5rem !important;
+}
+
+.modal-body-glow .mb-3 {
+    margin-bottom: 1rem !important;
+}
+
+.modal-body-glow label {
+    display: block;
+    margin-bottom: 0.5rem;
+    color: var(--primary);
+    font-weight: 500;
+}
+
+/* Arreglo para página de reportes */
+.reportes-filtros {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+}
+
+.reportes-filtros select {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid var(--glass-border);
+    border-radius: 25px;
+    padding: 10px 20px;
+    color: var(--white);
+    min-width: 150px;
+}
+
+.reportes-filtros select option {
+    background: var(--secondary);
+    color: var(--white);
+}
+
+/* Arreglo para sidebar en móvil */
+@media (max-width: 768px) {
+    .admin-sidebar {
+        transform: translateX(-100%);
+        width: 260px !important;
+    }
+
+    .admin-sidebar.mobile-open {
+        transform: translateX(0);
+    }
+
+    .admin-sidebar.collapsed {
+        width: 260px !important;
+    }
+
+    .admin-main {
+        margin-left: 0 !important;
+    }
+
+    .admin-main.expanded {
+        margin-left: 0 !important;
+    }
+
+    .charts-row {
+        grid-template-columns: 1fr !important;
+    }
+
+    .chart-card {
+        height: 300px;
+    }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .admin-sidebar {
+        transform: translateX(-100%);
+    }
+    
+    .admin-sidebar.mobile-open {
+        transform: translateX(0);
+    }
+    
+    .admin-main {
+        margin-left: 0;
+    }
+    
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .charts-row {
+        grid-template-columns: 1fr;
+    }
+}

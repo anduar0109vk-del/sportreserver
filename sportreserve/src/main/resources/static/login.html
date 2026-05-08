@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SportReserve - Iniciar Sesión</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="/css/login.css">
+</head>
+<body>
+
+    <div id="global-loader">
+        <div class="loader"></div>
+    </div>
+
+    <div class="login-container">
+        <div class="login-card" data-aos="zoom-in">
+            <div class="login-header">
+                <i class="fas fa-futbol logo-icon"></i>
+                <h1>Sport<span>Reserve</span></h1>
+                <p>Inicia sesión para continuar</p>
+            </div>
+            
+            <div class="login-tabs">
+                <button class="tab-btn active" data-tab="cliente">Cliente</button>
+                <button class="tab-btn" data-tab="admin">Administrador</button>
+            </div>
+            
+            <form id="login-form">
+                <div class="input-group-glow">
+                    <i class="fas fa-envelope"></i>
+                    <input type="email" id="email" placeholder="Correo electrónico" required>
+                </div>
+                <div class="input-group-glow">
+                    <i class="fas fa-lock"></i>
+                    <input type="password" id="password" placeholder="Contraseña" required>
+                </div>
+                <button type="submit" class="btn-login">
+                    <i class="fas fa-sign-in-alt"></i> Iniciar Sesión
+                </button>
+            </form>
+            
+            <div class="login-footer">
+                <a href="/recuperar-password.html">¿Olvidaste tu contraseña?</a>
+                <p>¿No tienes cuenta? <a href="/" data-bs-toggle="modal" data-bs-target="#registroModal">Regístrate aquí</a></p>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="/js/login.js"></script>
+</body>
+</html>

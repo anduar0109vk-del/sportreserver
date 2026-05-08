@@ -1,0 +1,234 @@
+/* ========== PAGO.CSS ========== */
+:root {
+    --primary: #00ffff;
+    --secondary: #0a0f1e;
+    --white: #ffffff;
+    --success: #00ff88;
+    --gradient-primary: linear-gradient(135deg, #00ffff, #0a7f75);
+    --glass: rgba(20, 30, 55, 0.55);
+    --glass-border: rgba(0, 255, 255, 0.3);
+    --shadow-glow: 0 0 20px rgba(0, 255, 255, 0.3);
+    --transition: all 0.3s ease;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #0a0f1e, #0f172a);
+    color: var(--white);
+}
+
+#global-loader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--secondary);
+    z-index: 99999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.loader {
+    width: 80px;
+    height: 80px;
+    border: 4px solid var(--glass-border);
+    border-top: 4px solid var(--primary);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.navbar {
+    background: rgba(10, 15, 30, 0.95);
+    backdrop-filter: blur(10px);
+    padding: 1rem 0;
+}
+
+.navbar-brand {
+    font-size: 1.8rem;
+    font-weight: 700;
+}
+
+.logo-float {
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+}
+
+.text-gradient {
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.pago-hero {
+    padding: 120px 0 40px;
+    text-align: center;
+}
+
+.pago-section {
+    padding: 40px 0 80px;
+}
+
+.resumen-reserva-card, .pago-card {
+    background: var(--glass);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    border: 1px solid var(--glass-border);
+    overflow: hidden;
+}
+
+.card-header-glow {
+    background: linear-gradient(135deg, rgba(0, 255, 255, 0.1), transparent);
+    padding: 1.2rem 1.5rem;
+    border-bottom: 1px solid var(--glass-border);
+}
+
+.card-header-glow i {
+    color: var(--primary);
+    margin-right: 10px;
+}
+
+.card-header-glow h3 {
+    display: inline;
+    font-size: 1.2rem;
+}
+
+.card-body-glow {
+    padding: 1.5rem;
+}
+
+.resumen-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--glass-border);
+}
+
+.resumen-item.total {
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 2px solid var(--primary);
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--primary);
+}
+
+.metodo-pago {
+    border: 1px solid var(--glass-border);
+    border-radius: 15px;
+    margin-bottom: 1rem;
+    transition: var(--transition);
+}
+
+.metodo-pago:hover {
+    border-color: var(--primary);
+}
+
+.metodo-header {
+    padding: 1rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.metodo-header i {
+    font-size: 1.5rem;
+    color: var(--primary);
+}
+
+.metodo-body {
+    padding: 1rem;
+    border-top: 1px solid var(--glass-border);
+}
+
+.form-control-glow {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid var(--glass-border);
+    border-radius: 25px;
+    padding: 10px 15px;
+    color: var(--white);
+}
+
+.form-control-glow:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: var(--shadow-glow);
+}
+
+.yape-number {
+    font-size: 1.5rem;
+    font-weight: 700;
+    background: rgba(0, 255, 255, 0.1);
+    padding: 10px;
+    border-radius: 10px;
+    margin: 10px 0;
+}
+
+.btn-copy {
+    background: transparent;
+    border: 1px solid var(--primary);
+    padding: 8px 20px;
+    border-radius: 25px;
+    color: var(--primary);
+    cursor: pointer;
+}
+
+.cuentas-bancarias .cuenta {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 10px;
+    border-radius: 10px;
+    margin-bottom: 10px;
+}
+
+.btn-pagar {
+    background: var(--gradient-primary);
+    border: none;
+    padding: 15px 40px;
+    border-radius: 40px;
+    font-weight: 700;
+    font-size: 1.2rem;
+    color: var(--secondary);
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.btn-pagar:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-glow);
+}
+
+.secure-text {
+    margin-top: 1rem;
+    font-size: 0.85rem;
+    opacity: 0.7;
+}
+
+.modal-content-glow {
+    background: var(--secondary);
+    border: 1px solid var(--primary);
+    border-radius: 20px;
+}
+
+.main-footer {
+    background: var(--secondary);
+    padding: 20px 0;
+    border-top: 1px solid var(--glass-border);
+    text-align: center;
+    opacity: 0.7;
+}
+
+@media (max-width: 768px) {
+    .pago-hero h1 { font-size: 2rem; }
+    .btn-pagar { padding: 12px 30px; font-size: 1rem; }
+}

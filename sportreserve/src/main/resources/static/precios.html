@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SportReserve - Precios y Promociones</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="/css/precios.css">
+</head>
+<body>
+
+    <div id="global-loader">
+        <div class="loader"></div>
+    </div>
+
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top" id="mainNav">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <i class="fas fa-futbol logo-float"></i>
+                <span class="fw-bold ms-2">Sport<span class="text-gradient">Reserve</span></span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="/"><i class="fas fa-home"></i> Inicio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/canchas.html"><i class="fas fa-table-tennis"></i> Canchas</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="/precios.html"><i class="fas fa-tag"></i> Precios</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/reservas.html"><i class="fas fa-calendar-check"></i> Reservar</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/eventos.html"><i class="fas fa-calendar-alt"></i> Eventos</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/galeria.html"><i class="fas fa-images"></i> Galería</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <section class="precios-hero">
+        <div class="container">
+            <div class="row min-vh-40 align-items-center text-center">
+                <div class="col-12" data-aos="fade-up">
+                    <h1 class="display-4 fw-bold">Nuestros <span class="text-gradient">Precios</span></h1>
+                    <p class="lead">Planes flexibles y promociones exclusivas para ti</p>
+                    <div class="hero-breadcrumb">
+                        <a href="/">Inicio</a> <i class="fas fa-chevron-right"></i> <span>Precios</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="pricing-section">
+        <div class="container">
+            <!-- Toggle de facturación -->
+            <div class="billing-toggle text-center mb-5" data-aos="fade-up">
+                <span class="toggle-label">Precios por hora</span>
+                <div class="toggle-switch" id="billingToggle">
+                    <span class="toggle-option active">Normal</span>
+                    <span class="toggle-option">Paquete 5h</span>
+                    <span class="toggle-option">Paquete 10h</span>
+                </div>
+            </div>
+
+            <!-- Tabla de precios -->
+            <div class="pricing-table-wrapper" data-aos="fade-up">
+                <div class="table-responsive">
+                    <table class="pricing-table">
+                        <thead>
+                            <tr>
+                                <th>Cancha</th>
+                                <th><i class="fas fa-clock"></i> 1 hora</th>
+                                <th><i class="fas fa-gem"></i> Paquete 5h</th>
+                                <th><i class="fas fa-crown"></i> Paquete 10h</th>
+                                <th><i class="fas fa-tags"></i> Promoción</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody id="precios-table-body">
+                            <!-- Se carga dinámicamente -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Cards de promociones especiales -->
+            <div class="promociones-section mt-5">
+                <div class="section-header text-center" data-aos="fade-up">
+                    <span class="section-subtitle">OFERTAS ESPECIALES</span>
+                    <h2 class="section-title">Promociones <span class="text-gradient">Destacadas</span></h2>
+                </div>
+                <div class="row g-4" id="promociones-container">
+                    <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
+                        <div class="promo-card">
+                            <div class="promo-badge">-20%</div>
+                            <i class="fas fa-users promo-icon"></i>
+                            <h3>Grupos Grandes</h3>
+                            <p>Reserva para grupos de 10+ personas y obtén 20% de descuento</p>
+                            <div class="promo-code">Código: GRUPO20</div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
+                        <div class="promo-card">
+                            <div class="promo-badge">-15%</div>
+                            <i class="fas fa-moon promo-icon"></i>
+                            <h3>Horario Nocturno</h3>
+                            <p>Descuento especial después de las 8 PM</p>
+                            <div class="promo-code">Código: NOCHE15</div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="300">
+                        <div class="promo-card">
+                            <div class="promo-badge">-25%</div>
+                            <i class="fas fa-calendar-week promo-icon"></i>
+                            <h3>Martes de Futbol</h3>
+                            <p>2x1 en todas las canchas de fútbol los martes</p>
+                            <div class="promo-code">Código: MARTES2X1</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Beneficios adicionales -->
+            <div class="beneficios-section mt-5">
+                <div class="section-header text-center" data-aos="fade-up">
+                    <span class="section-subtitle">VALOR AGREGADO</span>
+                    <h2 class="section-title">Beneficios <span class="text-gradient">Incluidos</span></h2>
+                </div>
+                <div class="row g-4">
+                    <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="100">
+                        <div class="beneficio-card">
+                            <i class="fas fa-trophy"></i>
+                            <h4>Puntos SportReserve</h4>
+                            <p>Acumula puntos con cada reserva y canjea por horas gratis</p>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="200">
+                        <div class="beneficio-card">
+                            <i class="fas fa-gift"></i>
+                            <h4>Reserva tu cumpleaños</h4>
+                            <p>Cancha gratis en tu mes de cumpleaños</p>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="300">
+                        <div class="beneficio-card">
+                            <i class="fas fa-chart-line"></i>
+                            <h4>Programa de referidos</h4>
+                            <p>Invita a tus amigos y gana 2 horas gratis</p>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="400">
+                        <div class="beneficio-card">
+                            <i class="fas fa-credit-card"></i>
+                            <h4>Pago sin intereses</h4>
+                            <p>Cuotas con tarjetas de crédito</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="main-footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <div class="footer-logo">
+                        <i class="fas fa-futbol"></i>
+                        <span>Sport<span>Reserve</span></span>
+                    </div>
+                    <p>La mejor plataforma de reservas deportivas del Perú.</p>
+                    <div class="footer-social">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                        <a href="#"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h5>Enlaces</h5>
+                    <ul>
+                        <li><a href="/canchas.html">Canchas</a></li>
+                        <li><a href="/precios.html">Precios</a></li>
+                        <li><a href="/reservas.html">Reservas</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h5>Soporte</h5>
+                    <ul>
+                        <li><a href="/faq.html">FAQ</a></li>
+                        <li><a href="/contacto.html">Contacto</a></li>
+                        <li><a href="/terminos.html">Términos</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4 mb-4">
+                    <h5>Contacto</h5>
+                    <ul>
+                        <li><i class="fas fa-phone"></i> +51 987 654 321</li>
+                        <li><i class="fas fa-envelope"></i> reservas@sportreserve.pe</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Av. Deportiva 123, Lima</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 SportReserve - Todos los derechos reservados</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="/js/precios.js"></script>
+</body>
+</html>
